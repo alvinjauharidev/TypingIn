@@ -1,0 +1,57 @@
+/* TypingIn - Elegant Minimalist Design System */
+
+:root {
+    /* Primary Color Palette (Matte Dark) */
+    --bg-surface: #1a1a1a;
+    --bg-surface-glass: rgba(26, 26, 26, 0.95);
+
+    /* Typography Colors */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+
+    /* Accents */
+    --accent-success: #10b981;
+    --accent-warning: #f59e0b;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Global Reset for App Elements */
+.typingin-reset {
+    all: initial;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Toast Notification (Fallback / External) */
+.typingin-toast-container {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    z-index: 2147483647;
+    pointer-events: none;
+}
+
+.typingin-toast-message {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1a1a1a;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.typingin-toast-message.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}

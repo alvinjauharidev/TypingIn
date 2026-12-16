@@ -1,0 +1,6 @@
+.qodo/
+.zencoder/
+.zenflow/
+node_modules/
+*.log
+.DS_Store

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingIn Settings</title>
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="icons/icon16.svg">
+    <link rel="icon" type="image/svg+xml" sizes="48x48" href="icons/icon48.svg">
+    <link rel="icon" type="image/svg+xml" sizes="128x128" href="icons/icon128.svg">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --input-bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --radius: 12px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+        }
+
+        .container {
+            padding: 24px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 40px 10px 12px;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+            font-family: monospace;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        }
+
+        .toggle-visibility {
+            position: absolute;
+            right: 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 4px;
+            border-radius: 4px;
+            display: flex;
+            transition: all 0.2s;
+        }
+
+        .toggle-visibility:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        button.btn-primary {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        button.btn-primary:hover {
+            background-color: var(--primary-hover);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .footer-note a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        code {
+            background: rgba(255, 255, 255, 0.1);
+            color: #38bdf8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: monospace;
+        }
+
+        .status {
+            margin-top: 8px;
+            font-size: 12px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .status.show {
+            opacity: 1;
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .status.success {
+            color: #4ade80;
+        }
+
+        .status.error {
+            color: #f87171;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">T</div>
+            <h1>TypingIn Settings</h1>
+        </header>
+
+        <div class="form-group">
+            <label for="apiKey">Gemini API Key</label>
+            <div class="input-wrapper">
+                <input type="password" id="apiKey" placeholder="Paste your API Key here...">
+                <button class="toggle-visibility" id="toggleVisibility" type="button" title="Toggle Visibility">
+                    <!-- Icon: Show Password (Eye) - Default -->
+                    <svg id="icon-show" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+
+                    <!-- Icon: Hide Password (Eye Off) - Hidden -->
+                    <svg id="icon-hide" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                        </path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <button id="saveBtn" class="btn-primary">Save Configuration</button>
+
+        <div class="footer-note">
+            Perlu API Key? Dapatkan gratis di <a href="https://aistudio.google.com/" target="_blank">Google AI
+                Studio</a>.
+            <br><br>
+            <strong>Cara pakai:</strong><br>
+            1. Klik kolom input teks di web apapun.<br>
+            2. <code>Ctrl + Shift + K</code> = Buka/Tutup panel.<br>
+            3. <strong>Voice Typing:</strong> <code>Shift + A</code> = Mulai | <code>Shift + Z</code> = Stop.<br>
+            4. <strong>Voice Command:</strong> <code>Shift + Q</code> = Smart command (auto-submit).<br>
+            <br>
+            <strong>🎯 Smart Voice Command (Tombol Hijau):</strong><br>
+            <small style="line-height: 1.6;">
+                • <code>"Buat PRD..."</code> → Dokumen PRD lengkap<br>
+                • <code>"Buat email..."</code> → Draft email profesional<br>
+                • <code>"Terjemahkan..."</code> → ID ↔ EN otomatis<br>
+                • <code>"Ringkas..."</code> → Ringkasan 3-5 kalimat<br>
+                • <code>"Formalkan..."</code> → Bahasa formal<br>
+                • <code>"Jelaskan kode..."</code> → Penjelasan kode<br>
+                • <code>"Optimasi prompt..."</code> → Buat system prompt profesional<br>
+                • Atau instruksi custom apapun!
+            </small>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

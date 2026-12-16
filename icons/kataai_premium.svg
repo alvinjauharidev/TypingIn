@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Definition for Gradients & Filters -->
+    <defs>
+        <!-- Dark Glass Material -->
+        <linearGradient id="glassBody" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#303030"/>
+            <stop offset="1" stop-color="#101010"/>
+        </linearGradient>
+        
+        <!-- Emerald Rim Light -- Bottom -->
+        <linearGradient id="rimLight" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.2"/>
+            <stop offset="1" stop-color="#10b981" stop-opacity="0.4"/>
+        </linearGradient>
+
+        <!-- Drop Shadow -->
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+            <feOffset dx="0" dy="4" result="offsetblur"/>
+            <feFlood flood-color="#000000" flood-opacity="0.3"/>
+            <feComposite in2="offsetblur" operator="in"/>
+            <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        
+        <!-- Inner Glow -->
+        <filter id="innerGlow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- Main Circle Body (Widget Base) -->
+    <circle cx="64" cy="64" r="56" fill="url(#glassBody)" filter="url(#softShadow)"/>
+    
+    <!-- Outer Rim Stroke (Emerald Bottom, White Top) -->
+    <circle cx="64" cy="64" r="56" stroke="url(#rimLight)" stroke-width="2"/>
+    
+    <!-- Inner Highlight Ring -->
+    <circle cx="64" cy="64" r="54" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+
+    <!-- Microphone Icon (Centered) -->
+    <g transform="translate(42, 42) scale(1.0)">
+        <!-- Mic Body -->
+        <rect x="15" y="4" width="14" height="24" rx="7" fill="transparent" stroke="#E5E7EB" stroke-width="3" stroke-linecap="round"/>
+        <!-- Mic Stand -->
+        <path d="M36 20v4a14 14 0 0 1-28 0v-4" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="22" y1="38" x2="22" y2="46" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+        <line x1="14" y1="46" x2="30" y2="46" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+    </g>
+</svg>
